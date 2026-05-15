@@ -1,0 +1,23 @@
+version: 2
+
+models:
+  - name: gld_top_sellers
+    description: "Performance e classificação dos vendedores"
+    columns:
+      - name: seller_id
+        data_tests:
+          - unique
+          - not_null
+      - name: seller_tier
+        data_tests:
+          - not_null
+          - accepted_values:
+              values: ['platinum','gold','silver','at_risk']
+
+  - name: gld_revenue_by_state
+    description: "Receita agregada por estado"
+    columns:
+      - name: state
+        data_tests:
+          - unique
+          - not_null

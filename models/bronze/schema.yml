@@ -1,0 +1,59 @@
+version: 2
+
+models:
+  - name: brz_orders
+    description: "Pedidos crus da Olist com tipagem correta"
+    columns:
+      - name: order_id
+        description: "Identificador único do pedido"
+        data_tests:
+          - unique
+          - not_null
+      - name: customer_id
+        data_tests:
+          - not_null
+      - name: order_status
+        data_tests:
+          - not_null
+          - accepted_values:
+              values: ['delivered','shipped','canceled','unavailable',
+                       'invoiced','processing','created','approved']
+
+  - name: brz_customers
+    description: "Clientes crus da Olist"
+    columns:
+      - name: customer_id
+        data_tests:
+          - unique
+          - not_null
+      - name: customer_state
+        data_tests:
+          - not_null
+
+  - name: brz_order_items
+    description: "Itens dos pedidos"
+    columns:
+      - name: order_id
+        data_tests:
+          - not_null
+      - name: price
+        data_tests:
+          - not_null
+
+  - name: brz_sellers
+    description: "Vendedores da Olist"
+    columns:
+      - name: seller_id
+        data_tests:
+          - unique
+          - not_null
+
+  - name: brz_payments
+    description: "Pagamentos dos pedidos"
+    columns:
+      - name: order_id
+        data_tests:
+          - not_null
+      - name: payment_value
+        data_tests:
+          - not_null
